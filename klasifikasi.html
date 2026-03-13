@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>KPS Klasifikasi Reaksi Kimia</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    margin:40px;
+    background:#fafafa;
+}
+
+h1{
+    color:#2c3e50;
+}
+
+table{
+    border-collapse: collapse;
+    width:100%;
+    margin-top:20px;
+    background:white;
+}
+
+th, td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:center;
+}
+
+th{
+    background:#ecf0f1;
+}
+
+.benar{
+    background:#c8f7c5;
+}
+
+.salah{
+    background:#f7c5c5;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 20px;
+    font-size:16px;
+    background:#3498db;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2980b9;
+}
+
+#hasil{
+    margin-top:20px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>KPS: Klasifikasi</h1>
+
+<p>
+Perhatikan percobaan reaksi antara <b>cuka (CH₃COOH)</b> dan 
+<b>soda kue (NaHCO₃)</b>.  
+Pilih kategori yang sesuai untuk setiap pernyataan.
+</p>
+
+<table id="tabel">
+
+<tr>
+<th>No</th>
+<th>Pernyataan</th>
+<th>Bukti Fisik</th>
+<th>Perubahan Kimia</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>Muncul gelembung gas</td>
+<td><input type="radio" name="p1" value="fisik"></td>
+<td><input type="radio" name="p1" value="kimia"></td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>Lilin yang menyala menjadi padam</td>
+<td><input type="radio" name="p2" value="fisik"></td>
+<td><input type="radio" name="p2" value="kimia"></td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>Terbentuk gas karbon dioksida (CO₂)</td>
+<td><input type="radio" name="p3" value="fisik"></td>
+<td><input type="radio" name="p3" value="kimia"></td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>Terbentuk air (H₂O)</td>
+<td><input type="radio" name="p4" value="fisik"></td>
+<td><input type="radio" name="p4" value="kimia"></td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>Terbentuk natrium asetat (CH₃COONa)</td>
+<td><input type="radio" name="p5" value="fisik"></td>
+<td><input type="radio" name="p5" value="kimia"></td>
+</tr>
+
+</table>
+
+<button onclick="cekJawaban()">Cek Jawaban</button>
+
+<p id="hasil"></p>
+
+<script>
+
+function cekJawaban(){
+
+let kunci = {
+p1:"fisik",
+p2:"fisik",
+p3:"kimia",
+p4:"kimia",
+p5:"kimia"
+}
+
+let skor = 0
+
+for(let i=1;i<=5;i++){
+
+let pilihan = document.querySelector('input[name="p'+i+'"]:checked')
+
+let baris = document.querySelectorAll("#tabel tr")[i]
+
+baris.classList.remove("benar","salah")
+
+if(pilihan){
+
+if(pilihan.value === kunci["p"+i]){
+baris.classList.add("benar")
+skor++
+}else{
+baris.classList.add("salah")
+}
+
+}
+
+}
+
+document.getElementById("hasil").innerHTML =
+"Skor kamu: "+skor+" dari 5"
+
+}
+
+</script>
+
+</body>
+</html>
+```
